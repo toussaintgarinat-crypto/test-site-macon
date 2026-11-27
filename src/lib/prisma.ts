@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaNeon } from "@prisma/adapter-neon";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
@@ -8,7 +8,8 @@ function createClient(): PrismaClient {
   if (!connectionString) {
     return new PrismaClient();
   }
-  const adapter = new PrismaPg({ connectionString });
+  // Driver serverless Neon (WebSocket) : compatible Cloudflare Workers.
+  const adapter = new PrismaNeon({ connectionString });
   return new PrismaClient({ adapter });
 }
 

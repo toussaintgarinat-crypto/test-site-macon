@@ -16,6 +16,15 @@ export default function QuoteWizard() {
   const [workType, setWorkType] = useState("");
   const [timeline, setTimeline] = useState("");
   const [budget, setBudget] = useState("");
+  const [city, setCity] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [surface, setSurface] = useState("");
+  const [description, setDescription] = useState("");
+  const step2Ready = city.trim() !== "" && postalCode.trim() !== "" && description.trim() !== "";
+  const otherErrors =
+    state && !state.ok
+      ? Object.entries(state.errors).filter(([k]) => !["name", "phone", "email", "consentRgpd"].includes(k))
+      : [];
 
   const fieldError = (key: string) =>
     state && !state.ok && state.errors[key] ? (
@@ -48,6 +57,23 @@ export default function QuoteWizard() {
           <div className="h-full bg-ocre transition-all" style={{ width: `${(step / TOTAL_STEPS) * 100}%` }} />
         </div>
       </div>
+
+      {/* Valeurs des étapes non affichées : elles doivent rester dans le FormData */}
+      {step !== 1 && <input type="hidden" name="workType" value={workType} />}
+      {step !== 2 && (
+        <>
+          <input type="hidden" name="city" value={city} />
+          <input type="hidden" name="postalCode" value={postalCode} />
+          <input type="hidden" name="surface" value={surface} />
+          <input type="hidden" name="description" value={description} />
+        </>
+      )}
+      {step !== 3 && (
+        <>
+          <input type="hidden" name="timeline" value={timeline} />
+          <input type="hidden" name="budget" value={budget} />
+        </>
+      )}
 
       {/* ÉTAPE 1 */}
       {step === 1 && (
@@ -99,6 +125,8 @@ export default function QuoteWizard() {
                 name="city"
                 type="text"
                 required
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
                 placeholder={`Ex. : ${SITE.city}`}
                 className="mt-1 w-full rounded border border-anthracite/20 px-3 py-2 text-sm"
               />
@@ -112,6 +140,8 @@ export default function QuoteWizard() {
                 type="text"
                 inputMode="numeric"
                 required
+                value={postalCode}
+                onChange={(e) => setPostalCode(e.target.value)}
                 placeholder="81100"
                 className="mt-1 w-full rounded border border-anthracite/20 px-3 py-2 text-sm"
               />
@@ -124,6 +154,8 @@ export default function QuoteWizard() {
                 name="surface"
                 type="text"
                 inputMode="numeric"
+                value={surface}
+                onChange={(e) => setSurface(e.target.value)}
                 placeholder="Ex. : 40"
                 className="mt-1 w-full rounded border border-anthracite/20 px-3 py-2 text-sm"
               />
@@ -135,6 +167,8 @@ export default function QuoteWizard() {
                 id="description"
                 name="description"
                 required
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
                 rows={4}
                 placeholder="Décrivez votre projet en quelques lignes (ex. : ouvrir un mur porteur pour agrandir le salon)…"
                 className="mt-1 w-full rounded border border-anthracite/20 px-3 py-2 text-sm"
@@ -149,7 +183,7 @@ export default function QuoteWizard() {
             <button type="button" className="rounded border border-anthracite/20 px-5 py-2.5 text-sm font-semibold" onClick={() => setStep(1)}>
               Retour
             </button>
-            <button type="button" className="rounded bg-acier px-5 py-2.5 text-sm font-semibold text-white" onClick={() => setStep(3)}>
+            <button type="button" className="rounded bg-acier px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40" disabled={!step2Ready} onClick={() => setStep(3)}>
               Continuer
             </button>
           </div>
@@ -212,6 +246,16 @@ export default function QuoteWizard() {
       {step === 4 && (
         <fieldset>
           <legend className="text-lg font-bold">Vos coordonnées</legend>
+          {otherErrors.length > 0 && (
+            <div role="alert" className="mt-3 rounded border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
+              Merci de vérifier les étapes précédentes :
+              <ul className="mt-1 list-disc pl-5">
+                {otherErrors.map(([k, msg]) => (
+                  <li key={k}>{msg}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="block text-sm font-semibold">Nom et prénom *</label>
