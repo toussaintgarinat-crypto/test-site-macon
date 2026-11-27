@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
-  description: "Mentions légales du site de démonstration Maçonnerie Bastide & Pierre — éditeur, hébergeur, assurance décennale, SIRET et certifications (valeurs exemple).",
+  description: "Mentions légales du site de démonstration — éditeur, hébergeur, assurance décennale, SIRET et certifications (valeurs exemple).",
 };
 
 export default function MentionsLegalesPage() {
@@ -26,7 +26,7 @@ export default function MentionsLegalesPage() {
         <h2 className="mt-8 text-xl font-bold">Assurance décennale & RC Pro</h2>
         <p className="mt-2 text-sm leading-relaxed text-anthracite/80">
           {SITE.insurer}<br />
-          Contrat couvrant les ouvrages de maçonnerie générale, rénovation et gros œuvre sur le territoire français
+          Contrat couvrant les {SITE.insuredScope} sur le territoire français
           métropolitain (valeurs exemple pour la démo).
         </p>
 

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité (RGPD)",
-  description: "Comment Maçonnerie Bastide & Pierre (démo) traite les données du formulaire de devis : finalité, durée, destinataires et vos droits RGPD.",
+  description: "Comment le site traite les données du formulaire de devis : finalité, durée, destinataires et vos droits RGPD.",
 };
 
 export default function ConfidentialitePage() {

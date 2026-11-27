@@ -1,7 +1,11 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/config/site";
 
-export default function CtaBand({ title = "Un projet de maçonnerie dans le Tarn ?" }: { title?: string }) {
+export default function CtaBand({
+  title = `Un projet de ${SITE.projectNoun} ${SITE.areaPhrase} ?`,
+}: {
+  title?: string;
+}) {
   return (
     <section className="bg-acier text-white">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-12 text-center md:flex-row md:justify-between md:text-left">

@@ -1,45 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { SITE, EXPERTISES } from "@/lib/site";
+import { SITE, HOME, EXPERTISES } from "@/config/site";
 import TrustBadges from "@/components/TrustBadges";
 import CtaBand from "@/components/CtaBand";
 
 export const metadata: Metadata = {
-  title: "Maçonnerie générale, rénovation pierre et extensions dans le Tarn",
-  description: `Maçonnerie Bastide & Pierre à Castres : gros œuvre, rénovation pierre à la chaux, ouverture de mur porteur (IPN), extensions et terrasses dans le Tarn. Devis gratuit sous 48 h.`,
+  title: HOME.metaTitle,
+  description: SITE.seoDescription,
 };
-
-const RECENT_WORKS = [
-  { src: "/images/chantier-equipe.webp", alt: "Équipe sur un chantier de gros œuvre à Castres" },
-  { src: "/images/chantier-dalle.webp", alt: "Coulage d’une dalle béton à Puylaurens" },
-  { src: "/images/chantier-terrasse.webp", alt: "Préparation d’une terrasse à Lavaur" },
-  { src: "/images/travaux-decoupe.webp", alt: "Travaux de découpe sur chantier dans le Tarn" },
-];
-
-const BEFORE_AFTER = [
-  {
-    before: "/images/facade-ancienne.webp",
-    after: "/images/facade-renovee.webp",
-    label: "Rejointoiement façade pierre — Castres",
-  },
-  {
-    before: "/images/chantier-terrasse.webp",
-    after: "/images/extension-moderne.webp",
-    label: "Extension & terrasse — Lavaur",
-  },
-  {
-    before: "/images/maison-traditionnelle.webp",
-    after: "/images/maison-brique.webp",
-    label: "Rénovation complète — Castres",
-  },
-];
-
-const REVIEWS = [
-  { author: "M. et Mme Durand, Castres", text: "Rejointoiement de notre façade en pierre impeccable, chantier propre et tenu dans les délais. Devis respecté à l’euro près." },
-  { author: "S. Martinez, Mazamet", text: "Ouverture du mur porteur réalisée avec sérieux, étude structure fournie, finitions parfaites. Je recommande." },
-  { author: "C. Fabre, Lavaur", text: "Extension de 35 m² livrée hors d’eau hors d’air en 6 semaines comme prévu. Équipe disponible et de bon conseil." },
-];
 
 export default function HomePage() {
   return (
@@ -47,8 +16,8 @@ export default function HomePage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-anthracite text-white">
         <Image
-          src="/images/hero-chantier.webp"
-          alt="Chantier de maçonnerie générale dans le Tarn"
+          src={HOME.heroImage}
+          alt={HOME.heroAlt}
           fill
           priority
           sizes="100vw"
@@ -59,12 +28,9 @@ export default function HomePage() {
             {SITE.trade} — {SITE.city}, {SITE.departement}
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
-            Maçonnerie générale, rénovation pierre et extensions dans le Tarn
+            {HOME.heroTitle}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/80">
-            De la fondation à la finition, un artisan local sérieux pour votre maison : gros œuvre, patrimoine,
-            ouvertures de murs porteurs et aménagements extérieurs. Devis gratuit sous 48 h.
-          </p>
+          <p className="mt-5 max-w-2xl text-lg text-white/80">{HOME.heroText}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`tel:${SITE.phoneTel}`}
@@ -90,10 +56,10 @@ export default function HomePage() {
       <section aria-label="Avis clients" className="mx-auto max-w-6xl px-4 py-14">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-bold md:text-3xl">Ils nous font confiance</h2>
-          <p className="text-sm font-semibold text-ocre">⭐ 4,9/5 sur Google (exemple)</p>
+          <p className="text-sm font-semibold text-ocre">⭐ {SITE.rating.value} {SITE.rating.label}</p>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {REVIEWS.map((r) => (
+          {HOME.reviews.map((r) => (
             <figure key={r.author} className="rounded-lg border border-anthracite/10 bg-white p-5 shadow-sm">
               <div className="text-ocre" aria-label="5 étoiles">★★★★★</div>
               <blockquote className="mt-2 text-sm leading-relaxed text-anthracite/80">« {r.text} »</blockquote>
@@ -106,7 +72,7 @@ export default function HomePage() {
       {/* EXPERTISES */}
       <section id="expertises" aria-labelledby="expertises-heading" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14">
         <h2 id="expertises-heading" className="text-2xl font-bold md:text-3xl">
-          Nos 4 expertises
+          Nos {EXPERTISES.length} expertises
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERTISES.map((e) => (
@@ -140,7 +106,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {BEFORE_AFTER.map((p) => (
+            {HOME.beforeAfter.map((p) => (
               <figure key={p.label} className="overflow-hidden rounded-lg border border-anthracite/10 bg-white shadow-sm">
                 <div className="grid grid-cols-2">
                   <div className="relative h-32">
@@ -171,7 +137,7 @@ export default function HomePage() {
           <a href={SITE.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (nouvel onglet)" className="font-semibold text-acier hover:text-ocre">Instagram</a>.
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {RECENT_WORKS.map((w) => (
+          {HOME.recentWorks.map((w) => (
             <a
               key={w.src}
               href={SITE.socials.instagram}
@@ -193,8 +159,7 @@ export default function HomePage() {
             Zone d’intervention : {SITE.zoneLabel}
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-anthracite/75">
-            Basés à {SITE.address.city}, nous intervenons dans tout le Tarn et une partie de l’Hérault : Castres,
-            Mazamet, Lavaur, Puylaurens, Graulhet, Labruguière, Saint-Amans-Soult et les communes alentour.
+            Basés à {SITE.address.city}, nous intervenons {HOME.zoneText}
           </p>
           <Link href="/zone-intervention" className="mt-4 inline-block text-sm font-semibold text-acier hover:text-ocre">
             Voir la liste des communes →

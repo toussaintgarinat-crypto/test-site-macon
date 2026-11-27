@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyBottomBar from "@/components/StickyBottomBar";
 import JsonLd from "@/components/JsonLd";
-import { SITE, COMMUNES } from "@/lib/site";
+import { SITE, COMMUNES } from "@/config/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,12 +18,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://demo.pages.dev"),
+  metadataBase: new URL(SITE.siteUrl),
   title: {
-    default: `${SITE.name} — Maçonnerie générale, rénovation pierre et extensions dans le Tarn`,
+    default: `${SITE.name} — ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
   },
-  description: `Maçonnerie générale, rénovation pierre à la chaux, ouverture de mur porteur et extensions dans un rayon de ${SITE.zoneLabel}. Devis gratuit sous 48 h. Garantie décennale, RGE & Qualibat.`,
+  description: `${SITE.seoDescription} Intervention dans un rayon de ${SITE.zoneLabel}.`,
   robots: {
     index: false,
     follow: false,
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
 
 const homeJsonLd = {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": SITE.businessType,
   name: SITE.name,
-  description: `Maçonnerie générale, rénovation pierre et patrimoine, ouvertures de murs porteurs et extensions dans le ${SITE.departement}.`,
+  description: SITE.seoDescription,
   telephone: SITE.phoneTel,
   email: SITE.email,
-  url: "https://demo.pages.dev",
+  url: SITE.siteUrl,
   address: {
     "@type": "PostalAddress",
     streetAddress: SITE.address.street,
@@ -47,12 +47,8 @@ const homeJsonLd = {
     addressCountry: "FR",
   },
   areaServed: COMMUNES.map((c) => ({ "@type": "City", name: c })),
-  priceRange: "€€",
-  hasCredential: [
-    { "@type": "EducationalOccupationalCredential", name: "RGE (exemple démo)" },
-    { "@type": "EducationalOccupationalCredential", name: "Qualibat (exemple démo)" },
-    { "@type": "EducationalOccupationalCredential", name: "Garantie décennale BTP (exemple démo)" },
-  ],
+  priceRange: SITE.priceRange,
+  hasCredential: SITE.credentials.map((name) => ({ "@type": "EducationalOccupationalCredential", name })),
   sameAs: [
     SITE.socials.facebook,
     SITE.socials.instagram,

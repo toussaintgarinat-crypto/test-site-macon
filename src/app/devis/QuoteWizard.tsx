@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { submitQuote, type QuoteResult } from "./actions";
 import { WORK_TYPES, TIMELINES, BUDGETS } from "@/lib/quote";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/config/site";
 
 const TOTAL_STEPS = 4;
 

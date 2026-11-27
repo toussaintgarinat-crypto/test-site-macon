@@ -5,21 +5,10 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Faq, { type FaqItem } from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import TrustBadges from "@/components/TrustBadges";
-import { SITE, EXPERTISES } from "@/lib/site";
+import { SITE, EXPERTISES } from "@/config/site";
+import type { ExpertiseContent } from "@/config/expertises";
 
-export type ExpertiseContent = {
-  slug: string;
-  title: string;
-  metaTitle: string;
-  metaDescription: string;
-  h1: string;
-  heroImage: string;
-  intro: string;
-  bullets: string[];
-  reassurance: string;
-  gallery: { src: string; alt: string }[];
-  faq: FaqItem[];
-};
+export type { ExpertiseContent };
 
 export function expertiseMetadata(content: ExpertiseContent): Metadata {
   return {
@@ -112,7 +101,7 @@ export default function ExpertisePage({ content }: { content: ExpertiseContent }
       </section>
 
       <Faq items={content.faq} />
-      <CtaBand title={`Un projet de ${content.title.toLowerCase()} dans le Tarn ?`} />
+      <CtaBand title={`Un projet de ${content.title.toLowerCase()} ${SITE.areaPhrase} ?`} />
     </>
   );
 }

@@ -1,21 +1,4 @@
-const BADGES = [
-  {
-    label: "Garantie décennale",
-    detail: "RC Pro & Décennale BTP — exemple de mention pour la démo.",
-  },
-  {
-    label: "RGE & Qualibat",
-    detail: "Éligible aux aides à la rénovation énergétique (MaPrimeRénov’, éco-PTZ) selon la nature des travaux — exemple.",
-  },
-  {
-    label: "Devis gratuit sous 48 h",
-    detail: "Réponse rapide et sans engagement.",
-  },
-  {
-    label: "4,9/5 sur Google",
-    detail: "Note indicative — exemple pour la démo.",
-  },
-];
+import { TRUST_BADGES as BADGES } from "@/config/site";
 
 export default function TrustBadges({ compact = false }: { compact?: boolean }) {
   return (

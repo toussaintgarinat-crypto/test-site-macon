@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { PROJECTS, CATEGORIES, type ProjectCategory } from "@/data/projects";
+import { PROJECTS, CATEGORIES, type ProjectCategory } from "@/config/projects";
 
 const FILTERS: ("Tous" | ProjectCategory)[] = ["Tous", ...CATEGORIES];
 

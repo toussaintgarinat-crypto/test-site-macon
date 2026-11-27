@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import QuoteWizard from "./QuoteWizard";
-import { SITE } from "@/lib/site";
+import { SITE, PAGES } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Devis gratuit sous 48 h — Tunnel de pré-qualification en 4 étapes",
-  description:
-    "Estimez votre projet de maçonnerie dans le Tarn en 4 étapes : nature des travaux, détails du chantier, planning, budget et coordonnées. Devis gratuit et sans engagement sous 48 h.",
+  description: PAGES.devis.description,
 };
 
 export default function DevisPage() {

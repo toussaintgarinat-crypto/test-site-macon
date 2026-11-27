@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE, EXPERTISES } from "@/lib/site";
+import { SITE, EXPERTISES } from "@/config/site";
 import TrustBadges from "./TrustBadges";
 
 const SOCIALS: { label: string; href: string; icon: React.ReactNode }[] = [

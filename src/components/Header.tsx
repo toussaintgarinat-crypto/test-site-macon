@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { SITE } from "@/lib/site";
+import { SITE } from "@/config/site";
 
 const NAV = [
   { href: "/", label: "Accueil" },

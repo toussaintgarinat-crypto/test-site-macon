@@ -1,27 +1,9 @@
 import { z } from "zod";
+import { WORK_TYPES, TIMELINES, BUDGETS } from "@/config/quote-options";
 
-export const WORK_TYPES = [
-  "Maçonnerie / Gros œuvre",
-  "Rénovation pierre",
-  "Ouverture mur porteur",
-  "Extension / Terrasse",
-  "Isolation / Rénovation RGE",
-] as const;
+export { WORK_TYPES, TIMELINES, BUDGETS };
 
-export const TIMELINES = [
-  "Moins d’un mois",
-  "1 à 3 mois",
-  "Plus de 3 mois",
-  "Simple estimation",
-] as const;
 
-export const BUDGETS = [
-  "Moins de 10 000 €",
-  "10 000 – 30 000 €",
-  "30 000 – 60 000 €",
-  "Plus de 60 000 €",
-  "À définir ensemble",
-] as const;
 
 export const quoteSchema = z.object({
   workType: z.enum(WORK_TYPES),
