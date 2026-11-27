@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model QuoteRequest {
+  id          String   @id @default(cuid())
+  workType    String
+  city        String
+  postalCode  String
+  surface     String?
+  timeline    String
+  budget      String
+  description String
+  name        String
+  phone       String
+  email       String
+  consentRgpd Boolean
+  createdAt   DateTime @default(now())
+}
